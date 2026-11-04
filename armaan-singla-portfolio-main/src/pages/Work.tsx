@@ -11,6 +11,15 @@ type Experience = {
 
 const current: Experience[] = [
   {
+    company: "Microsoft",
+    href: "https://www.microsoft.com/en-us/",
+    logo: "/logos/microsoft.svg",
+    role: "Incoming Software Engineer Intern",
+    period: "2027",
+    description:
+      "Incoming Software Engineer Intern on the Identity & Network Access team, focusing on AI security.",
+  },
+  {
     company: "AMD",
     href: "https://www.amd.com/",
     logo: "/logos/amd.jpg",
@@ -26,7 +35,7 @@ const current: Experience[] = [
     role: "Co-Founder",
     period: "2025 — Present",
     description:
-      "AI governance and observability platform for auditing, replaying, and controlling AI decisions in production.",
+      "Building automated security testing across software, firmware and hardware through fault injection, fuzzing, reproducible failure analysis and fix verification.",
   },
 ];
 
