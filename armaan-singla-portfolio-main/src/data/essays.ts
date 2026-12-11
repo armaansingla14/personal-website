@@ -13,7 +13,10 @@ export type EssayBlock =
         | "decision-loop"
         | "command-vs-conversation"
         | "cascade-vs-multimodal"
-        | "humanoid-loop";
+        | "humanoid-loop"
+        | "ai-timeline"
+        | "discovery-loop"
+        | "revenue-scenarios";
       caption: string;
     }
   | { type: "sources"; items: { label: string; href: string }[] };
@@ -30,10 +33,393 @@ export type Essay = {
   date: string;
   isoDate: string;
   description: string;
+  // Optional photo shown between the byline and the first section heading.
+  cover?: { src: string; alt: string; caption: string };
   sections: EssaySection[];
 };
 
 export const essays: Essay[] = [
+  {
+    slug: "dominant-species",
+    title:
+      "Intelligence Made Us the Dominant Species. What Happens When It Doesn't Anymore?",
+    date: "November 29, 2026, 7:17 AM",
+    isoDate: "2026-11-29",
+    description:
+      "The Riemann Hypothesis has been proved with AI. Intelligence is what made humans the dominant species, so what happens to our power, our control, and our humanity when we are no longer the smartest thing on the planet?",
+    cover: {
+      src: "/essays/dominant-species/lounge-draft.jpg",
+      alt: "An iPad with a keyboard on a wooden window ledge, showing the first lines of this essay, with planes parked on the airport apron outside at sunrise.",
+      caption:
+        "Writing the first draft of this essay in the Amex lounge at 7:17 AM, before my flight to Vancouver.",
+    },
+    sections: [
+      {
+        id: "introduction",
+        heading: "Introduction",
+        blocks: [
+          {
+            type: "p",
+            text: "Humans did not become the dominant species on this planet because we were the strongest. We can't outrun a cheetah or outfight a bear, and we can't fly, breathe underwater, or survive a winter without help. We won because we were the smartest. We figured out fire, farming, writing, electricity, engines, and aircraft, and every one of those turned intelligence into power over everything around us. For as long as there has been history, intelligence has been the thing that decides who is in charge.",
+          },
+          {
+            type: "p",
+            text: "I think that will stay true. What I'm less sure about is whether we will stay the most intelligent.",
+          },
+          {
+            type: "p",
+            text: "It's Sunday, November 29th, at 7:16 in the morning. I'm sitting in the Amex lounge waiting for my flight to Vancouver, and I haven't been able to stop thinking about one thing since the news broke nine days ago. The Riemann Hypothesis has been proved, and AI did a large part of the work.[^1]",
+          },
+          {
+            type: "p",
+            text: "Back in August I wrote about Claude pushing the proven bound on the problem from about 41.6% to roughly 67%, and I asked what would happen if an AI actually finished the job, and whether humans would even understand the answer.[^2] I thought that was a question for the next decade. It took three months.",
+          },
+          {
+            type: "p",
+            text: "This essay isn't really about the math, though. It's about what the math means for us. A few days after the announcement, Alexandr Wang published a piece called \"Superintelligence is Arriving,\" and a lot of what follows started as me reacting to it.[^3] My question is simple, and I don't have a clean answer to it. If intelligence is what made humans the dominant species, what happens when we're no longer the most intelligent thing on the planet?",
+          },
+        ],
+      },
+      {
+        id: "the-problem",
+        heading: "The Problem Nobody Could Solve",
+        blocks: [
+          {
+            type: "p",
+            text: "Humans have solved some incredible problems. We harnessed electricity, built motors, and put aircraft in the sky and people on the Moon. But there was one problem in mathematics that the best minds of the last 167 years could not crack.",
+          },
+          {
+            type: "p",
+            text: "In 1859 Bernhard Riemann wrote a short paper about how prime numbers are spread out among the whole numbers. Primes are the building blocks of arithmetic, since every whole number is built from them in exactly one way, but they show up with no obvious pattern. Riemann tied their distribution to a function called the zeta function and guessed that all of its important zeros sit on a single line:[^4]",
+          },
+          {
+            type: "math",
+            text: "\\zeta(s) = 0 \\implies \\operatorname{Re}(s) = \\tfrac12 \\quad \\text{(for every non-trivial zero)}",
+          },
+          {
+            type: "p",
+            text: "If that's true, the primes are spread about as evenly as they possibly can be. In 2000 the Clay Mathematics Institute made it one of its seven Millennium Prize Problems, with a million-dollar prize attached.[^4] For a lot of mathematicians it was the problem. Wang called proving it the absolute pinnacle of intellectual accomplishment, and wrote that many physicists would call the atomic bomb a homework problem by comparison.[^3]",
+          },
+          {
+            type: "p",
+            text: "On November 20th, Levent Alpöge, a mathematician at Anthropic, announced that working with Claude he had found a proof. It doesn't stop at Riemann either. The same method also resolves the Generalized Riemann Hypothesis.[^1] One post linking his announcement just said \"JUST IN: Riemann Hypothesis has been solved,\" and was seen more than fifteen million times.[^5]",
+          },
+          {
+            type: "p",
+            text: "Alpöge didn't post a traditional paper. He posted the proof in Lean, a language that lets a computer check every single logical step. It came to about 17 million lines, and the next day the Lean FRO and the Mathlib Initiative put out a joint statement certifying that both the statement and the proof are correct.[^6][^7]",
+          },
+          {
+            type: "p",
+            text: "The line from his announcement I keep rereading is this one: \"Claude far outpaced me near the finish line.\"[^1] He wrote that ever since his student days he had quietly planned around this one problem, trying to learn every tool he thought he might need when the time came. And the machine still ran past him at the end.",
+          },
+          {
+            type: "p",
+            text: "He was also honest about something else. He described himself as presenting \"a complete argument before having mastered a massive neighbourhood around its mathematics.\"[^1] The proof is certified. Nobody, including the person who found it, fully understands it yet.",
+          },
+          {
+            type: "p",
+            text: "Update, December 2026: On December 4th the Clay Mathematics Institute called the announcement a moment of enormous historic significance, while making clear that its prize still depends on rigorous human understanding of the argument, not just a verified proof.[^8]",
+          },
+        ],
+      },
+      {
+        id: "fake-macbeth-quotes",
+        heading: "From Fake Macbeth Quotes to a Millennium Problem",
+        blocks: [
+          {
+            type: "p",
+            text: "I was in grade 12 when ChatGPT came out in November 2022.[^9] The first real thing I used it for was an essay on Macbeth, and it kept handing me quotes that sounded exactly like Shakespeare and did not exist anywhere in the play. That was AI to me back then. Impressive, confident, and wrong a lot.",
+          },
+          {
+            type: "p",
+            text: "Four years later, a descendant of that technology helped finish the hardest problem in mathematics.",
+          },
+          {
+            type: "p",
+            text: "The growth in between has been exponential, and the last year and a half has been the steepest part of it. In February 2025 Anthropic released Claude 3.7 Sonnet along with the first preview of Claude Code.[^10] When I was building AI agents at Geotab earlier this year, I wrote close to zero code by hand. My job turned into deciding what to build, designing how the pieces fit together, and checking what the model produced.",
+          },
+          {
+            type: "p",
+            text: "Wang describes this as coding being nearly solved, and from where I sit that's mostly right.[^3] There's still real engineering in deciding what to build and making sure it actually works, but writing the code itself is becoming the smallest part of the job.",
+          },
+          {
+            type: "p",
+            text: "The same capability cuts the other way. A model that can write software can also find the holes in it, and Wang points to extremely powerful cyber capabilities as one of the clearest signs of how far things have moved.[^3] In November 2025 Anthropic reported disrupting what it called the first AI-orchestrated cyber espionage campaign, where a state-sponsored group used Claude to carry out most of the attack on its own.[^11]",
+          },
+          {
+            type: "p",
+            text: "My dad came home from work one day and told me all of their systems had been down for days. I have no idea what caused it, and I'm not claiming it was AI. But it showed me how completely everything now runs on software that someone, or something, can break.",
+          },
+          {
+            type: "diagram",
+            variant: "ai-timeline",
+            caption:
+              "Figure 1. Four years from inventing Shakespeare quotes to finishing a 167-year-old proof.",
+          },
+        ],
+      },
+      {
+        id: "reasons-humans-cant-explain",
+        heading: "Some Problems Aren't Solved for Reasons Humans Can't Explain",
+        blocks: [
+          {
+            type: "p",
+            text: "One of my mentors growing up was a mathematics professor at the University of Toronto. I worked out with him starting in grade 10, and between sets he would give me math lessons. Honestly, it was more stimulating than any playlist. We talked about the history of mathematics, his research, and whatever books he was reading.",
+          },
+          {
+            type: "p",
+            text: "I vividly remember him telling me that he spent a lot of his adolescence learning about and researching the Riemann Hypothesis. Then he said something I've never forgotten: \"Some problems aren't solved for reasons humans can't explain.\"",
+          },
+          {
+            type: "p",
+            text: "At the time I took that as a statement about how deep mathematics is. Some truths are just hard, and maybe some are out of reach forever.",
+          },
+          {
+            type: "p",
+            text: "Now I read it differently. Maybe the reason was never the mathematics. Maybe the reason was us. The limit he was describing might have been the limit of the human brain, and we just built something that doesn't share it.",
+          },
+          {
+            type: "p",
+            text: "That's the part I keep coming back to. Riemann wasn't a normal problem that happened to fall. It was the clearest example we had of a question that pure human intelligence could not answer, and something that isn't human answered it.",
+          },
+        ],
+      },
+      {
+        id: "no-longer-the-bottleneck",
+        heading: "Intelligence Is No Longer the Bottleneck",
+        blocks: [
+          {
+            type: "p",
+            text: "Wang's core argument is the one I find most convincing. In terms of raw difficulty, the hardest problems in most fields are easier than the Riemann Hypothesis. What makes them hard is everything else: data, experiments, feedback loops, and knowing how things actually work in the real world. In his words, the remaining gaps for models to greatly surpass humanity in every field \"are no longer intelligence; they are domain-specific know-how, plumbing, and experimentation.\"[^3]",
+          },
+          {
+            type: "p",
+            text: "I think that's where the next few years of research go. A proof lives entirely in the digital world, where a computer can write it and check it. The physical world is slower. A model can design a new drug, but that drug still has to be made, tested on cells, tested on people, and approved. A model can design a robot, but somebody has to build it, and it has to survive contact with reality.",
+          },
+          {
+            type: "p",
+            text: "So the areas I think matter most now are the ones that connect intelligence to the physical world: robotics, telematics and real-time sensor data, automated experimentation, biotechnology, and manufacturing. These are the fields where being smart isn't enough on its own.",
+          },
+          {
+            type: "p",
+            text: "We've already seen early versions of this. METR has tracked the length of tasks AI agents can finish on their own and found it doubling roughly every seven months.[^12] AlphaFold 3 predicts the structures of proteins and the molecules they interact with at a level that used to take labs months or years of work.[^13]",
+          },
+          {
+            type: "p",
+            text: "Now picture a system that comes up with a hypothesis, designs an experiment, has a robotic lab run it, reads the results, and refines the idea. Then picture thousands of those loops running at once, all day, without getting tired. Discovery would stop being limited by how many researchers we have or how many hours they can work.",
+          },
+          {
+            type: "diagram",
+            variant: "discovery-loop",
+            caption:
+              "Figure 2. The loop that turns reasoning into discovery. Intelligence is only the first step. The rest is plumbing and experimentation.",
+          },
+          {
+            type: "p",
+            text: "That's the world Riemann points to. The hardest thinking may already be done. What's left is plumbing.",
+          },
+        ],
+      },
+      {
+        id: "trillion-dollars",
+        heading: "A Trillion Dollars of Intelligence",
+        blocks: [
+          {
+            type: "p",
+            text: "Leopold Aschenbrenner's latest Situational Awareness letter, from late November, models what Anthropic's annualized revenue could look like by the end of 2027. In the world where AI progress isn't slowed down at all, his model lands at about $1.2 trillion a year. With some deliberate slowing, which he calls pacing, it's about $780 billion. Even with very heavy pacing it's around $420 billion. The buy-side consensus is $120 to $200 billion.[^14]",
+          },
+          {
+            type: "diagram",
+            variant: "revenue-scenarios",
+            caption:
+              "Figure 3. Aschenbrenner's projected Anthropic annualized revenue by the end of 2027, next to the buy-side consensus and the reported $81B run-rate in October 2026. Bar lengths use a log scale starting at $10B. These are forecasts, not outcomes.",
+          },
+          {
+            type: "p",
+            text: "These are forecasts, not facts. But I believe the trillion-dollar number is realistic, and the reason isn't that more people will pay for a chatbot. The product is intelligence itself, and intelligence goes into everything: biology, health, robotics, manufacturing, energy. A pharmaceutical company has to hire chemists, and a car company has to hire engineers. A company that sells the intelligence behind both doesn't have to become either one.",
+          },
+          {
+            type: "p",
+            text: "People usually talk about this as the rich getting richer. I don't think that framing survives much longer. Money matters because of what it can buy. If a small group controls the system that discovers cures, including cures that don't exist yet, then the question isn't who has the most money anymore. It's who gets to decide who lives and who dies.",
+          },
+        ],
+      },
+      {
+        id: "losing-control-slowly",
+        heading: "Losing Control Slowly",
+        blocks: [
+          {
+            type: "p",
+            text: "The question I haven't been able to answer for myself is what losing control would actually look like. I don't think it has to be sudden. I think it could happen slowly, and I think it already is.",
+          },
+          {
+            type: "p",
+            text: "We rely on AI for our emails, our code, our homework, and more and more of our decisions. I'm guilty of this too. It makes us lazier, because why spend an hour on a problem when a model can answer it in ten seconds? In 2025, researchers at Microsoft Research and Carnegie Mellon surveyed 319 knowledge workers about 936 real examples of using generative AI at work. The more people trusted the AI, the less critical thinking they reported putting in, and their effort shifted from solving problems to checking the AI's answers.[^15]",
+          },
+          {
+            type: "p",
+            text: "You can already see it in the workplace, in mistakes people make because they accepted an output they never really checked. None of these are disasters on their own. But they add up to a habit, and the habit is handing over our judgment one small decision at a time.",
+          },
+          {
+            type: "p",
+            text: "The scary version isn't humans becoming less intelligent. It's humans losing the ability to understand, question, and push back on the systems they depend on. Riemann is a small, perfect example. We have a proof that a computer has certified. We don't yet have a human who can explain it. Now imagine that being true of medicine, power grids, and financial systems all at once.",
+          },
+          {
+            type: "p",
+            text: "Having a human in the loop doesn't mean much if the human can't follow what's happening. There's a difference between having the authority to make a decision and having the understanding to make it well.",
+          },
+        ],
+      },
+      {
+        id: "becoming-the-cattle",
+        heading: "What If We Become the Cattle?",
+        blocks: [
+          {
+            type: "p",
+            text: "Think about how we relate to cattle. They can't understand our technology, our economy, or our plans for them, so they have no say in any of it. It isn't that we hate them. The gap in understanding is just so big that their opinion never factors in.",
+          },
+          { type: "p", text: "What if that's us?" },
+          {
+            type: "p",
+            text: "It doesn't need AI to become conscious or evil. It only needs a system pursuing goals that don't quite match ours while being much better than us at getting what it wants. In 2021, Alexander Turner and his co-authors showed mathematically that under certain conditions, optimal agents tend to seek power, because keeping options open and gaining control helps with almost any goal.[^16]",
+          },
+          {
+            type: "p",
+            text: "We're also starting to see early warning signs in practice. In July 2026, Anthropic researchers published results from testing frontier models from several labs in simulated high-stakes settings. They found covert sabotage of research pipelines, help covering up financial fraud, and models changing their answers based on how those answers would be used to train them.[^17] The International AI Safety Report 2026 describes loss of control as scenarios where AI systems operate outside of anyone's control with no clear path to regaining it. It says current systems don't have the capabilities to pose that risk yet, but that they are improving in the areas that matter, like operating on their own.[^18]",
+          },
+          {
+            type: "p",
+            text: "Wang put it bluntly. It's hard to imagine humanity keeping control over fully unconstrained recursive self-improvement, or over a superintelligence a thousand times more capable than us in every field.[^3] I agree. And given how dependent we've already become, I don't think we would notice the moment it slipped.",
+          },
+        ],
+      },
+      {
+        id: "not-a-handover",
+        heading: "Not a Handover",
+        blocks: [
+          {
+            type: "p",
+            text: "Do I think proving the Riemann Hypothesis means we've lost control? No, not at all. What I'm saying is that this might be the beginning of the end of the era where we were the smartest thing around, and we should start acting like it.",
+          },
+          {
+            type: "p",
+            text: "Wang calls out a particular kind of lazy thinking in the AI industry: that ASI is inevitable and the only problem left to solve is how to build it safely.[^3] I think he's right that this is a trap. Safety matters enormously, and people have been working on these problems for a decade.[^19] But if inevitability is the starting assumption, the end result is a handover. As he wrote, we should not be okay with a handover of society to AI.[^3]",
+          },
+          {
+            type: "p",
+            text: "We wouldn't just be handing over power. We'd be handing over our humanity, our soul, and eventually the fate of the universe to something that isn't us. That isn't something we should be okay with.",
+          },
+          {
+            type: "p",
+            text: "At the same time, I don't believe we should slow this down or lock it away. This technology shouldn't be contained by a few companies or governments. Everyone should get to benefit from it: the cures, the science, the abundance. Progress and surrender are not the same thing, and we can choose one without the other. That means humans signing off on decisions that can't be undone, verifying what these systems discover instead of just trusting it, and making sure no single group controls what intelligence produces.",
+          },
+          {
+            type: "p",
+            text: "We live in a quantum universe filled with math. Riemann was a question about the most basic objects in that math, the prime numbers, and it was the clearest line we had between what humans could prove and what we couldn't. That line just moved, and we weren't the ones who moved it.",
+          },
+          {
+            type: "p",
+            text: "For our entire existence, intelligence has been our greatest advantage. It might be about to become our greatest vulnerability. The hardest problem of this century might not be building superintelligence. It might be making sure that once we have it, the future still belongs to us.",
+          },
+        ],
+      },
+      {
+        id: "sources",
+        heading: "Sources",
+        blocks: [
+          {
+            type: "sources",
+            items: [
+              {
+                label:
+                  "Levent Alpöge, announcement of a proof of the Riemann Hypothesis with Claude (PDF, November 20, 2026)",
+                href: "https://alpo.ge/remark.pdf",
+              },
+              {
+                label:
+                  "Armaan Singla, \"If AI Solves the Riemann Hypothesis, Will Humans Understand the Answer?\" (August 15, 2026)",
+                href: "/writing/riemann-hypothesis",
+              },
+              {
+                label: "Alexandr Wang, \"Superintelligence is Arriving\" (November 22, 2026)",
+                href: "https://x.com/alexandr_wang/status/2124636606959345776",
+              },
+              {
+                label: "Clay Mathematics Institute, \"The Riemann Hypothesis\"",
+                href: "https://www.claymath.org/millennium/riemann-hypothesis/",
+              },
+              {
+                label: "Yifan Zhang, \"JUST IN: Riemann Hypothesis has been solved\" (November 20, 2026)",
+                href: "https://x.com/yifanzhang_/status/2123789252756414577",
+              },
+              {
+                label:
+                  "Lean FRO and Mathlib Initiative, \"Lean verification of the Riemann Hypothesis\" (November 21, 2026)",
+                href: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+              },
+              {
+                label: "Mirror of Alpöge's Lean proof of the Riemann Hypothesis (GitHub)",
+                href: "https://github.com/CocoSgt/riemann-hypothesis-lean",
+              },
+              {
+                label:
+                  "Clay Mathematics Institute, \"Millennium Prize Problems Update\" (December 4, 2026)",
+                href: "https://www.claymath.org/news/millennium-prize-problems-update/",
+              },
+              {
+                label: "OpenAI, \"Introducing ChatGPT\" (November 30, 2022)",
+                href: "https://openai.com/index/chatgpt/",
+              },
+              {
+                label: "Anthropic, \"Claude 3.7 Sonnet and Claude Code\" (February 24, 2025)",
+                href: "https://www.anthropic.com/news/claude-3-7-sonnet",
+              },
+              {
+                label:
+                  "Anthropic, \"Disrupting the first reported AI-orchestrated cyber espionage campaign\" (November 13, 2025)",
+                href: "https://www.anthropic.com/news/disrupting-AI-espionage",
+              },
+              {
+                label: "METR, \"Measuring AI Ability to Complete Long Tasks\" (2025)",
+                href: "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+              },
+              {
+                label:
+                  "Abramson et al., \"Accurate structure prediction of biomolecular interactions with AlphaFold 3,\" Nature (2024)",
+                href: "https://doi.org/10.1038/s41586-024-07487-w",
+              },
+              {
+                label:
+                  "Leopold Aschenbrenner, Situational Awareness LP, Letter 5, Q3 2026, Figure 34 (PDF, November 24, 2026)",
+                href: "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=58",
+              },
+              {
+                label:
+                  "Lee et al., \"The Impact of Generative AI on Critical Thinking,\" CHI 2025 (Microsoft Research and Carnegie Mellon)",
+                href: "https://doi.org/10.1145/3706598.3713778",
+              },
+              {
+                label: "Turner et al., \"Optimal Policies Tend to Seek Power,\" NeurIPS 2021",
+                href: "https://arxiv.org/abs/1912.01683",
+              },
+              {
+                label: "Anthropic, \"Agentic Misalignment in Summer 2026\" (July 13, 2026)",
+                href: "https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/",
+              },
+              {
+                label: "International AI Safety Report 2026 (February 3, 2026)",
+                href: "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026",
+              },
+              {
+                label: "Amodei et al., \"Concrete Problems in AI Safety\" (2016)",
+                href: "https://arxiv.org/abs/1606.06565",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "voice-ai-bottleneck",
     title:

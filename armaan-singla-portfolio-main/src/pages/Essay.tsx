@@ -16,6 +16,7 @@ const SITE_URL = "https://www.armaansingla.me";
 const ESSAY_OG_IMAGE: Record<string, string> = {
   "riemann-hypothesis": `${SITE_URL}/og/og-riemann.png`,
   "voice-ai-bottleneck": `${SITE_URL}/og/og-voice.png`,
+  "dominant-species": `${SITE_URL}/og/og-dominant.png`,
 };
 
 // Offset (px from the viewport top) at which a heading counts as "reached".
@@ -394,6 +395,58 @@ const HumanoidLoopDiagram = () => (
   </div>
 );
 
+const AI_TIMELINE: { date: string; event: string }[] = [
+  { date: "Nov 2022", event: "ChatGPT invents Macbeth quotes" },
+  { date: "Feb 2025", event: "Claude Code research preview" },
+  { date: "Winter 2026", event: "Building agents with almost no hand-written code" },
+  { date: "Aug 2026", event: "Claude raises the proven Riemann bound to ~67%" },
+  { date: "Nov 2026", event: "Riemann Hypothesis proved and verified in Lean" },
+];
+
+const AiTimelineDiagram = () => (
+  <div className="flex flex-col items-center gap-2">
+    {AI_TIMELINE.map((t, i) => (
+      <div key={t.date} className="flex flex-col items-center gap-2">
+        {i > 0 && <span className="text-muted-foreground">↓</span>}
+        <StageBox
+          title={t.event}
+          items={[t.date]}
+          accent={i === AI_TIMELINE.length - 1}
+        />
+      </div>
+    ))}
+  </div>
+);
+
+const DiscoveryLoopDiagram = () => (
+  <div className="flex flex-col items-center gap-2">
+    <StageBox title="Form a hypothesis" items={["intelligence"]} accent />
+    <span className="text-muted-foreground">↓</span>
+    <StageBox title="Design the experiment" items={["intelligence"]} accent />
+    <span className="text-muted-foreground">↓</span>
+    <StageBox title="Run it in a robotic lab" items={["plumbing"]} />
+    <span className="text-muted-foreground">↓</span>
+    <StageBox title="Measure the results" items={["experimentation"]} />
+    <span className="text-muted-foreground">↓</span>
+    <StageBox title="Refine the idea" items={["intelligence"]} accent />
+    <p className="mt-1 max-w-[16rem] text-center text-xs text-muted-foreground">
+      ↻ Back to the top, with thousands of loops running in parallel.
+    </p>
+  </div>
+);
+
+// Bar lengths are on a log scale from $10B to $1.2T (log10 of billions,
+// normalized), since the values span more than an order of magnitude.
+const RevenueScenariosDiagram = () => (
+  <div className="mx-auto w-full max-w-sm space-y-4">
+    <Bar label="Reported run-rate (Oct 2026)" display="$81B" widthPct={44} />
+    <Bar label="Buy-side consensus" display="$120B to $200B" widthPct={63} />
+    <Bar label="Heavy pacing" display="$420B" widthPct={78} accent />
+    <Bar label="With pacing" display="$780B" widthPct={91} accent />
+    <Bar label="No pacing" display="$1.2T" widthPct={100} accent />
+  </div>
+);
+
 const EssayDiagram = ({ variant }: { variant: string }) => {
   if (variant === "critical-strip") return <CriticalStripDiagram />;
   if (variant === "progression") return <ProgressionDiagram />;
@@ -404,6 +457,9 @@ const EssayDiagram = ({ variant }: { variant: string }) => {
   if (variant === "command-vs-conversation") return <CommandVsConversationDiagram />;
   if (variant === "cascade-vs-multimodal") return <CascadeVsMultimodalDiagram />;
   if (variant === "humanoid-loop") return <HumanoidLoopDiagram />;
+  if (variant === "ai-timeline") return <AiTimelineDiagram />;
+  if (variant === "discovery-loop") return <DiscoveryLoopDiagram />;
+  if (variant === "revenue-scenarios") return <RevenueScenariosDiagram />;
   return null;
 };
 
@@ -584,6 +640,19 @@ const Essay = () => {
               {minutes} min read
             </span>
           </div>
+
+          {essay.cover && (
+            <figure className="mt-10">
+              <img
+                src={essay.cover.src}
+                alt={essay.cover.alt}
+                className="mx-auto h-auto w-full max-w-md rounded-md border border-border"
+              />
+              <figcaption className="mt-2 text-center text-[15px] sm:text-sm text-muted-foreground">
+                {essay.cover.caption}
+              </figcaption>
+            </figure>
+          )}
 
           <div className="mt-10 space-y-12">
             {essay.sections.map((s) => (

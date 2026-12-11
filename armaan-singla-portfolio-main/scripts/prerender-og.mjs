@@ -53,6 +53,27 @@ const PAGES = [
       "A gallery of paintings, engravings, and photographs Armaan Singla keeps coming back to.",
   },
   {
+    path: "/writing/dominant-species",
+    title:
+      "Intelligence Made Us the Dominant Species. What Happens When It Doesn't Anymore? | Armaan Singla",
+    description:
+      "The Riemann Hypothesis has been proved with AI. Intelligence is what made humans the dominant species, so what happens to our power, our control, and our humanity when we are no longer the smartest thing on the planet?",
+    type: "article",
+    image: `${SITE_URL}/og/og-dominant.png`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline:
+        "Intelligence Made Us the Dominant Species. What Happens When It Doesn't Anymore?",
+      description:
+        "The Riemann Hypothesis has been proved with AI. Intelligence is what made humans the dominant species, so what happens to our power, our control, and our humanity when we are no longer the smartest thing on the planet?",
+      author: { "@type": "Person", name: "Armaan Singla", url: SITE_URL },
+      datePublished: "2026-11-29",
+      image: `${SITE_URL}/og/og-dominant.png`,
+      mainEntityOfPage: `${SITE_URL}/writing/dominant-species`,
+    },
+  },
+  {
     path: "/writing/voice-ai-bottleneck",
     title:
       "AI's Next Bottleneck Isn't Intelligence. It's How Fast You Can Talk to It. | Armaan Singla",

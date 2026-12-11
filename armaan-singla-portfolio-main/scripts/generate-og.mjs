@@ -98,6 +98,19 @@ voiceInner += textEl(MARGIN, afterVoiceTitleY + 112, 34, 400, MUTED, "Armaan Sin
 voiceInner += textEl(MARGIN, 560, 30, 400, CRIMSON, "armaansingla.me");
 const voiceSvg = frame(voiceInner);
 
+const dominantTitle =
+  "Intelligence Made Us the Dominant Species. What Happens When It Doesn't Anymore?";
+const dominantTitleLines = wrap(dominantTitle, titleSize, W - MARGIN * 2);
+let dominantInner = "";
+dominantTitleLines.forEach((ln, i) => {
+  dominantInner += textEl(MARGIN, titleTop + i * titleLineH, titleSize, 700, INK, ln);
+});
+const afterDominantTitleY = titleTop + (dominantTitleLines.length - 1) * titleLineH;
+dominantInner += `<rect x="${MARGIN + 2}" y="${afterDominantTitleY + 34}" width="104" height="5" fill="${CRIMSON}"/>`;
+dominantInner += textEl(MARGIN, afterDominantTitleY + 112, 34, 400, MUTED, "Armaan Singla");
+dominantInner += textEl(MARGIN, 560, 30, 400, CRIMSON, "armaansingla.me");
+const dominantSvg = frame(dominantInner);
+
 const render = (svg, file) => {
   const resvg = new Resvg(svg, {
     fitTo: { mode: "width", value: W },
@@ -116,3 +129,4 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 render(defaultSvg, "og-default.png");
 render(riemannSvg, "og-riemann.png");
 render(voiceSvg, "og-voice.png");
+render(dominantSvg, "og-dominant.png");
