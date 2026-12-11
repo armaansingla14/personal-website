@@ -55,7 +55,7 @@ const PAGES = [
   {
     path: "/writing/dominant-species",
     title:
-      "Intelligence Made Us the Dominant Species. What Happens When It Doesn't Anymore? | Armaan Singla",
+      "The Last Dominant Species | Armaan Singla",
     description:
       "The Riemann Hypothesis has been proved with AI. Intelligence is what made humans the dominant species, so what happens to our power, our control, and our humanity when we are no longer the smartest thing on the planet?",
     type: "article",
@@ -64,7 +64,7 @@ const PAGES = [
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline:
-        "Intelligence Made Us the Dominant Species. What Happens When It Doesn't Anymore?",
+        "The Last Dominant Species",
       description:
         "The Riemann Hypothesis has been proved with AI. Intelligence is what made humans the dominant species, so what happens to our power, our control, and our humanity when we are no longer the smartest thing on the planet?",
       author: { "@type": "Person", name: "Armaan Singla", url: SITE_URL },

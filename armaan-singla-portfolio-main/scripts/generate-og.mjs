@@ -99,7 +99,7 @@ voiceInner += textEl(MARGIN, 560, 30, 400, CRIMSON, "armaansingla.me");
 const voiceSvg = frame(voiceInner);
 
 const dominantTitle =
-  "Intelligence Made Us the Dominant Species. What Happens When It Doesn't Anymore?";
+  "The Last Dominant Species";
 const dominantTitleLines = wrap(dominantTitle, titleSize, W - MARGIN * 2);
 let dominantInner = "";
 dominantTitleLines.forEach((ln, i) => {

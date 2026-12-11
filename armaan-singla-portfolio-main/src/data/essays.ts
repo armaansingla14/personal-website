@@ -42,7 +42,7 @@ export const essays: Essay[] = [
   {
     slug: "dominant-species",
     title:
-      "Intelligence Made Us the Dominant Species. What Happens When It Doesn't Anymore?",
+      "The Last Dominant Species",
     date: "November 29, 2026, 7:17 AM",
     isoDate: "2026-11-29",
     description:
